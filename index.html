@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMBAK Management Review</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #070b14;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      background: #0c1220;
+      border-right: 1px solid #202a3d;
+      padding: 25px 15px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      padding: 10px 15px 30px;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #7c5cff;
+    }
+
+    .menu-title {
+      font-size: 11px;
+      color: #68748b;
+      padding: 15px;
+      text-transform: uppercase;
+    }
+
+    .menu-item {
+      padding: 13px 15px;
+      margin: 5px 0;
+      border-radius: 10px;
+      color: #aeb8ca;
+      cursor: pointer;
+    }
+
+    .menu-item:hover,
+    .menu-item.active {
+      background: linear-gradient(90deg, #1769ff, #713cff);
+      color: white;
+    }
+
+    /* MAIN */
+    .main {
+      margin-left: 240px;
+      width: calc(100% - 240px);
+      padding: 28px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .title h1 {
+      font-size: 30px;
+    }
+
+    .title p {
+      color: #7f8ba3;
+      margin-top: 7px;
+    }
+
+    .buttons button {
+      border: 1px solid #26344d;
+      background: #111a2c;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 9px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+
+    .buttons button:hover {
+      background: #243456;
+    }
+
+    /* FILTERS */
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    select {
+      background: #111a2c;
+      border: 1px solid #293750;
+      color: white;
+      padding: 12px 15px;
+      border-radius: 9px;
+      min-width: 140px;
+    }
+
+    /* KPI */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #111a2b, #0c1321);
+      border: 1px solid #25334b;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,.25);
+    }
+
+    .kpi-title {
+      color: #8591a7;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-value {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .positive {
+      color: #22c55e;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      margin-bottom: 20px;
+    }
+
+    /* CHART */
+    .chart {
+      height: 230px;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 20px 10px;
+    }
+
+    .bar {
+      flex: 1;
+      background: linear-gradient(180deg, #5d7cff, #743cff);
+      border-radius: 8px 8px 2px 2px;
+      min-height: 30px;
+      box-shadow: 0 0 15px rgba(93,124,255,.3);
+    }
+
+    /* FUNNEL */
+    .funnel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .funnel div {
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      background: linear-gradient(90deg,#1769ff,#783cff);
+    }
+
+    .f1 { width: 95%; }
+    .f2 { width: 78%; }
+    .f3 { width: 60%; }
+    .f4 { width: 43%; }
+    .f5 { width: 28%; }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 13px 8px;
+      border-bottom: 1px solid #202b40;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      color: #7f8ba3;
+    }
+
+    .green {
+      color: #22c55e;
+    }
+
+    .yellow {
+      color: #facc15;
+    }
+
+    .red {
+      color: #ef4444;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 1100px) {
+      .kpis {
+        grid-template-columns: repeat(3,1fr);
+      }
+
+      .grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 700px) {
+      .sidebar {
+        display: none;
+      }
+
+      .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+      }
+
+      .kpis {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <span>▲</span> AMBAK
+    </div>
+
+    <div class="menu-title">Main</div>
+
+    <div class="menu-item active">▦ Dashboard</div>
+    <div class="menu-item">◉ Team Performance</div>
+    <div class="menu-item">◉ Banker Review</div>
+    <div class="menu-item">◉ Location Review</div>
+    <div class="menu-item">◉ Daily Tracker</div>
+    <div class="menu-item">◉ Pipeline Funnel</div>
+
+    <div class="menu-title">Reports</div>
+
+    <div class="menu-item">▣ Saved Reports</div>
+    <div class="menu-item">⚙ Customize</div>
+    <div class="menu-item">▤ Google Sheet</div>
+
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+
+      <div class="title">
+        <h1>Management Review Dashboard</h1>
+        <p>● Live Management Analytics</p>
+      </div>
+
+      <div class="buttons">
+        <button onclick="refreshData()">↻ Refresh</button>
+        <button>↗ Share</button>
+        <button>⇩ Export</button>
+      </div>
+
+    </div>
+
+    <!-- FILTERS -->
+
+    <div class="filters">
+
+      <select>
+        <option>Date: This Month</option>
+        <option>Today</option>
+        <option>This Week</option>
+        <option>Last Month</option>
+      </select>
+
+      <select>
+        <option>FBM: All</option>
+        <option>Anuj Pal</option>
+        <option>Shikha</option>
+        <option>Yash Verma</option>
+      </select>
+
+      <select>
+        <option>BRM: All</option>
+        <option>All BRM</option>
+      </select>
+
+      <select>
+        <option>Location: All</option>
+        <option>Gurgaon</option>
+        <option>Delhi</option>
+        <option>Pune</option>
+      </select>
+
+      <select>
+        <option>Bank: All</option>
+        <option>HDFC</option>
+        <option>SBI</option>
+        <option>ICICI HFC</option>
+      </select>
+
+    </div>
+
+    <!-- KPI -->
+
+    <section class="kpis">
+
+      <div class="card">
+        <div class="kpi-title">Total Leads</div>
+        <div class="kpi-value">1,245</div>
+        <div class="positive">↑ 12.5%</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-title">QL</div>
+        <div class="kpi-value">782</div>
+        <div class="positive">↑ 10.8%</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-title">Login</div>
+        <div class="kpi-value">456</div>
+        <div class="positive">↑ 8.2%</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-title">Sanction</div>
+        <div class="kpi-value">278</div>
+        <div class="positive">↑ 7.6%</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-title">Disbursement</div>
+        <div class="kpi-value">198</div>
+        <div class="positive">↑ 7.2%</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-title">Disbursement Amount</div>
+        <div class="kpi-value">₹11.32 Cr</div>
+        <div class="positive">↑ 15.3%</div>
+      </div>
+
+    </section>
+
+    <!-- CHART + FUNNEL -->
+
+    <section class="grid">
+
+      <div class="card">
+
+        <h2>Login vs Disbursement Trend</h2>
+
+        <div class="chart">
+
+          <div class="bar" style="height:55%"></div>
+          <div class="bar" style="height:72%"></div>
+          <div class="bar" style="height:48%"></div>
+          <div class="bar" style="height:82%"></div>
+          <div class="bar" style="height:64%"></div>
+          <div class="bar" style="height:90%"></div>
+          <div class="bar" style="height:70%"></div>
+          <div class="bar" style="height:95%"></div>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <h2>Lead Funnel</h2>
+
+        <div class="funnel">
+
+          <div class="f1">Leads — 1,245</div>
+          <div class="f2">QL — 782</div>
+          <div class="f3">Login — 456</div>
+          <div class="f4">Sanction — 278</div>
+          <div class="f5">Disbursement — 198</div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TABLES -->
+
+    <section class="grid-3">
+
+      <div class="card">
+
+        <h2>FBM Performance</h2>
+
+        <table>
+
+          <tr>
+            <th>FBM</th>
+            <th>Login</th>
+            <th>Disb.</th>
+          </tr>
+
+          <tr>
+            <td>Anuj Pal</td>
+            <td>68</td>
+            <td class="green">28</td>
+          </tr>
+
+          <tr>
+            <td>Shikha</td>
+            <td>58</td>
+            <td class="green">24</td>
+          </tr>
+
+          <tr>
+            <td>Yash Verma</td>
+            <td>52</td>
+            <td class="green">18</td>
+          </tr>
+
+          <tr>
+            <td>Pawan Kumar</td>
+            <td>45</td>
+            <td class="yellow">16</td>
+          </tr>
+
+        </table>
+
+      </div>
+
+      <div class="card">
+
+        <h2>Bank Performance</h2>
+
+        <table>
+
+          <tr>
+            <th>Bank</th>
+            <th>Cases</th>
+            <th>%</th>
+          </tr>
+
+          <tr>
+            <td>HDFC</td>
+            <td>145</td>
+            <td>35.6%</td>
+          </tr>
+
+          <tr>
+            <td>SBI</td>
+            <td>102</td>
+            <td>24.8%</td>
+          </tr>
+
+          <tr>
+            <td>ICICI HFC</td>
+            <td>78</td>
+            <td>18.9%</td>
+          </tr>
+
+          <tr>
+            <td>Axis</td>
+            <td>42</td>
+            <td>10.2%</td>
+          </tr>
+
+        </table>
+
+      </div>
+
+      <div class="card">
+
+        <h2>Top Performers</h2>
+
+        <table>
+
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Amount</th>
+          </tr>
+
+          <tr>
+            <td>1</td>
+            <td>Anuj Pal</td>
+            <td class="green">₹5.68 Cr</td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td>Shikha</td>
+            <td class="green">₹4.25 Cr</td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td>Yash Verma</td>
+            <td class="green">₹3.98 Cr</td>
+          </tr>
+
+          <tr>
+            <td>4</td>
+            <td>Pawan Kumar</td>
+            <td>₹3.25 Cr</td>
+          </tr>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script>
+
+function refreshData() {
+  alert("Dashboard refresh will be connected to Google Sheets in the next version.");
+}
+
+</script>
+
+</body>
+</html>
